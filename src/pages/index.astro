@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import { person, about, timeline, projects, wins, beyond } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => (p.startsWith('/') ? base + p : p);
+const n = (i: number) => String(i + 1).padStart(2, '0');
+const year = new Date().getFullYear();
+const fullName = `${person.firstName} ${person.lastName}`;
+const menu = [
+  ['wins', 'Wins'], ['works', 'Works'], ['about', 'About'], ['beyond', 'Off the clock'], ['contact', 'Contact'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullName} · Portfolio</title>
+  <meta name="description" content={person.tagline} />
+  <link rel="icon" href={u('/favicon.svg')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;0,800;0,900;1,900&family=Instrument+Serif&family=Covered+By+Your+Grace&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top" data-tone="light">
+    <a class="logo" href="#hero">{person.firstName.toLowerCase()}</a>
+    <button class="menu-btn serif" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">+</span> Menu</button>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Site" hidden>
+    <button class="menu-close serif" id="menuClose">× Close</button>
+    <ol>
+      {menu.map(([id, label], i) => (
+        <li><a href={`#${id}`}><span class="hand">({n(i)})</span><span class={i % 2 ? 'serif up' : 'sans'}>{label}</span></a></li>
+      ))}
+    </ol>
+    <p class="menu-foot hand">{person.email}</p>
+  </nav>
+
+  <main id="main">
+    <!-- HERO · white · the name, one line, one photo, then the two wins with the team photos -->
+    <section class="hero" id="hero" data-tone="light">
+      <p class="hand place" aria-hidden="true">[ <small>{person.place}</small> ]</p>
+      <h1 class="name">
+        <span class="sans">{person.firstName}</span>{' '}
+        <span class="serif">{person.lastName}</span>
+      </h1>
+      <p class="tagline serif">{person.tagline}</p>
+      <img class="portrait" src={u(person.photo)} alt={`Black-and-white portrait of ${fullName}`} width="640" height="800" />
+
+      <h2 class="vh">Hackathon wins</h2>
+      <ul class="wins" id="wins">
+        {wins.map((w) => (
+          <li class="win">
+            <img src={u(w.image)} alt={`${w.event}: ${w.result}`} width="1280" height="853" />
+            <p class="meta sans">{w.link ? <a href={w.link} target="_blank" rel="noopener">{w.event}</a> : w.event} · {w.date}</p>
+            <h3 class="serif up result">{w.result}</h3>
+            <p class="serif note">{w.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- WORKS · black · two columns, picture on top, caption under it -->
+    <section class="works" id="works" data-tone="dark">
+      <h2 class="label serif">Works</h2>
+      <ul class="grid works-grid">
+        {projects.map((p) => (
+          <li class="work">
+            <img src={u(p.image)} alt={`${p.title} screenshot`} loading="lazy" width="1600" height="1000" />
+            <h3><span class="sans">{p.title}</span><span class="serif up">{p.subtitle}</span></h3>
+            <p class="serif excerpt">{p.excerpt}</p>
+            <p class="sans stack">{p.stack}</p>
+            <p class="links serif">
+              <a href={p.repo} target="_blank" rel="noopener">see the code →</a>
+              {p.live && <a href={p.live} target="_blank" rel="noopener">{p.liveLabel ?? 'try it live'} →</a>}
+              {p.video && <button class="play-link" data-video={u(p.video)} data-title={p.title}>watch the pitch ▸</button>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ABOUT · white · statement on the left, paragraph and the road so far on the right -->
+    <section class="about" id="about" data-tone="light">
+      <h2 class="label serif">About</h2>
+      <div class="about-grid">
+        <p class="sans statement">{person.firstName} {about.statement}</p>
+        <div>
+          <p class="serif lede">{about.paragraph}</p>
+          <h3 class="label serif road-label">The road so far</h3>
+          <ol class="road">
+            {timeline.map((t) => (
+              <li>
+                <span class="sans when">{t.year}</span>
+                <p class="what"><span class="sans">{t.title}</span> <span class="serif">{t.org}</span></p>
+                <p class="serif why">{t.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFF THE CLOCK · white · three columns -->
+    <section class="beyond" id="beyond" data-tone="light">
+      <h2 class="label serif">Off the clock</h2>
+      <ul class="grid beyond-grid">
+        {beyond.map((b) => (
+          <li>
+            <img src={u(b.image)} alt="" loading="lazy" width="640" height="360" />
+            <p class="meta sans">{b.role} · {b.date}</p>
+            <h3 class="sans">{b.title}</h3>
+            <p class="serif excerpt">{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <!-- CONTACT · red · one line, the address, the links -->
+  <footer class="foot" id="contact" data-tone="red">
+    <p class="serif foot-line">{person.footerLine}</p>
+    <a class="sans mail" href={`mailto:${person.email}`}>{person.email} <span aria-hidden="true">→</span></a>
+    <div class="foot-row">
+      <p class="sans small">
+        <a href={person.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={person.devpost} target="_blank" rel="noopener">Devpost</a>
+        {person.resume && <a href={u(person.resume)}>CV</a>}
+      </p>
+      <p class="small"><span class="sans">{year}©</span> <span class="serif">{person.motto}</span></p>
+    </div>
+  </footer>
+
+  <dialog id="videoDialog" aria-label="Pitch video">
+    <div class="dlg-head"><p class="serif up" id="videoTitle"></p><button class="serif" id="videoClose">× Close</button></div>
+    <div class="dlg-body" id="videoBody"></div>
+  </dialog>
+
+  <script>
+    // header tone follows the section underneath it
+    const top = document.getElementById('top')!;
+    const toneIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) top.dataset.tone = (e.target as HTMLElement).dataset.tone!;
+    }), { rootMargin: '0px 0px -94% 0px' });
+    document.querySelectorAll('[data-tone]:not(.top)').forEach((s) => toneIO.observe(s));
+
+    // full-screen menu
+    const menu = document.getElementById('menu')!;
+    const btn = document.getElementById('menuBtn')!;
+    const setMenu = (open: boolean) => {
+      menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) (menu.querySelector('a') as HTMLElement).focus();
+    };
+    btn.addEventListener('click', () => setMenu(true));
+    document.getElementById('menuClose')!.addEventListener('click', () => setMenu(false));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+    // pitch video
+    const dlg = document.getElementById('videoDialog') as HTMLDialogElement;
+    const body = document.getElementById('videoBody')!;
+    document.querySelectorAll<HTMLButtonElement>('.play-link').forEach((b) => b.addEventListener('click', () => {
+      const src = b.dataset.video!;
+      document.getElementById('videoTitle')!.textContent = b.dataset.title!;
+      body.innerHTML = /\.(mp4|webm)$/i.test(src)
+        ? `<video src="${src}" controls autoplay playsinline></video>`
+        : `<iframe src="${src}" title="Pitch video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      dlg.showModal();
+    }));
+    document.getElementById('videoClose')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { body.innerHTML = ''; });
+  </script>
+</body>
+</html>
