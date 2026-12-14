@@ -95,6 +95,7 @@ ol, ul { list-style: none; }
 /* ABOUT */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
 .statement { font-size: clamp(26px, 2.5vw, 40px); line-height: .98; letter-spacing: -.025em; }
+.about-photo { width: 100%; aspect-ratio: 1; object-fit: cover; margin-top: clamp(28px, 2.6vw, 40px); filter: grayscale(1); }
 .lede { max-width: 34em; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.2; }
 .road-label { margin: clamp(40px, 4vw, 56px) 0 0; }
 .road li { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; padding: 12px 0; border-bottom: 1.5px dashed var(--rule); align-items: baseline; }

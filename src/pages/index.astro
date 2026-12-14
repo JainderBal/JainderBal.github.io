@@ -85,11 +85,14 @@ const menu = [
       </ul>
     </section>
 
-    <!-- ABOUT · white · statement on the left, paragraph and the road so far on the right -->
+    <!-- ABOUT · white · statement and a photo on the left, paragraph and the road so far on the right -->
     <section class="about" id="about" data-tone="light">
       <h2 class="label serif">About</h2>
       <div class="about-grid">
-        <p class="sans statement">{person.firstName} {about.statement}</p>
+        <div class="about-side">
+          <p class="sans statement">{person.firstName} {about.statement}</p>
+          <img class="about-photo" src={u(about.photo)} alt={`${fullName} typing on a laptop, headphones on`} loading="lazy" width="750" height="750" />
+        </div>
         <div>
           <p class="serif lede">{about.paragraph}</p>
           <h3 class="label serif road-label">The road so far</h3>

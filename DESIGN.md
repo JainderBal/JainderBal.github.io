@@ -16,5 +16,5 @@ References on Mobbin:
 6. **Section label** is a small serif name over a dashed rule.
 7. **Sections are as tall as their content.** Nothing fills the screen on purpose.
 8. **No UI chrome.** No rounded corners, cards, pills, shadows or gradients.
-9. **Photos.** Win photos stay in colour. The portrait and the Off the clock photos are black and white.
+9. **Photos.** Win photos stay in colour. The two photos of you (top and About) and the Off the clock photos are black and white.
 10. **"+ MENU"** opens a full-screen overlay.

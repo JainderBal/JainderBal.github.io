@@ -23,6 +23,7 @@ export const person = {
 };
 
 export const about = {
+  photo: '/img/about-working.jpg',
   statement: 'builds products people want, then makes people want them.',
   paragraph:
     'Third-year Computer Science student at John Abbott College in Montréal. I’m an engineer with a marketer’s brain: I care about who a product is for, how it feels the first time you open it, and the story that gets someone to try it. I ship on web, desktop, iOS and Android, build with AI agents every day, and film and edit my own content.',
